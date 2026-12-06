@@ -6,7 +6,7 @@
 
 **Blocked by:** None (can start immediately). Publishing needs Larissa's OK.
 
-**Status:** ready-for-agent
+**Status:** ready-for-human
 
 - [x] The opening shows the exact role and positioning sentence from the Spec
 - [x] LinkedIn opens in a new tab

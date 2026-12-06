@@ -18,6 +18,7 @@
 - [ ] The current section is marked in the navigation
 - [ ] The footer shows the copyright year and "São Paulo, Brazil"
 - [ ] Below 720px, the navigation shows only Work and About, as those sections become available
+- [ ] Blocks fade in and rise once, as the Spec's motion table says, and stay visible with reduced motion or JavaScript off
 - [ ] With JavaScript off, the whole home is visible
 - [ ] Headings are in order, text contrast is at least 4.5:1, and buttons are at least 44px tall
 - [ ] Browser tests and the writing check pass at all three sizes

@@ -32,8 +32,8 @@ def test_visitor_sees_who_larissa_is(visit, size):
     assert photo.evaluate("e => e.naturalWidth") > 0
 
 
-def test_linkedin_opens_in_a_new_tab(visit):
-    page = visit()
+def test_linkedin_opens_in_a_new_tab(visit, size):
+    page = visit(*size)
     link = page.get_by_role("link", name="LinkedIn")
     page.context.route("**linkedin.com/**", lambda r: r.fulfill(body="LinkedIn"))
     with page.context.expect_page() as opened:
@@ -86,10 +86,10 @@ def test_photo_size_follows_the_screen(visit, width, photo):
 
 
 def test_narrowest_screens_show_only_the_logo(visit):
-    home = lambda page: page.get_by_role("banner").get_by_text("Larissa Albano Lopes")
-    expect(home(visit(360, 800))).to_be_visible()
+    brand_name = lambda page: page.get_by_role("banner").get_by_text("Larissa Albano Lopes")
+    expect(brand_name(visit(360, 800))).to_be_visible()
     page = visit(359, 800)
-    expect(home(page)).to_be_hidden()
+    expect(brand_name(page)).to_be_hidden()
     expect(page.get_by_role("link", name="Larissa Albano Lopes, home")).to_be_visible()
 
 
@@ -109,9 +109,15 @@ def test_missing_photo_becomes_a_silhouette_without_moving_anything(visit, size)
     assert title(page) == expected
 
 
-def test_missing_fonts_still_show_the_text(visit):
-    page = visit(before=lambda p: p.route("**/*.woff2", lambda r: r.abort()))
+def test_missing_fonts_still_show_the_text_in_the_same_place(visit, size):
+    def top_of_link(page):
+        page.wait_for_load_state("networkidle")
+        return page.get_by_role("link", name="LinkedIn").bounding_box()["y"]
+
+    expected = top_of_link(visit(*size))
+    page = visit(*size, before=lambda p: p.route("**/*.woff2", lambda r: r.abort()))
     expect(page.get_by_text(SENTENCE, exact=True)).to_be_in_viewport()
+    assert top_of_link(page) == expected
 
 
 def test_sun_descends_with_the_scroll_and_rises_again(visit):
@@ -142,8 +148,8 @@ def test_sea_moves_on_its_own(visit):
     assert wave_left(page) < before
 
 
-def test_reduced_motion_stops_everything(visit):
-    page = visit(1440, 400, reduced_motion="reduce")
+def test_reduced_motion_stops_everything(visit, size):
+    page = visit(size[0], 400, reduced_motion="reduce")
     wave, sun = wave_left(page), sun_top(page)
     page.evaluate("scrollTo(0, 100)")
     page.wait_for_timeout(300)
@@ -160,8 +166,8 @@ def test_opening_works_without_javascript(visit, size):
     expect(page.get_by_role("link", name="LinkedIn")).to_be_visible()
 
 
-def test_keyboard_reaches_every_link_in_order_with_a_visible_focus(visit):
-    page = visit()
+def test_keyboard_reaches_every_link_in_order_with_a_visible_focus(visit, size):
+    page = visit(*size)
     reached = []
     for _ in range(page.get_by_role("link").count()):
         page.keyboard.press("Tab")
@@ -180,26 +186,26 @@ def test_links_are_easy_to_touch(visit):
     assert page.get_by_role("link", name="LinkedIn").bounding_box()["height"] >= 44
 
 
-def test_screen_readers_skip_the_decoration(visit):
-    page = visit()
+def test_screen_readers_skip_the_decoration(visit, size):
+    page = visit(*size)
     tree = page.locator("body").aria_snapshot()
     assert not re.search("[♈-♓]", tree)
     assert tree.count("img") == 1
 
 
-def test_first_visit_talks_to_no_other_site(visit):
+def test_first_visit_talks_to_no_other_site(visit, size):
     asked = []
-    page = visit(before=lambda p: p.on("request", lambda r: asked.append(r.url)))
+    page = visit(*size, before=lambda p: p.on("request", lambda r: asked.append(r.url)))
     page.wait_for_load_state("networkidle")
     assert [u for u in asked if not u.startswith("http://127.0.0.1")] == []
 
 
-def test_page_loads_without_errors(visit):
+def test_page_loads_without_errors(visit, size):
     errors = []
 
     def listen(page):
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
 
-    visit(before=listen).wait_for_load_state("networkidle")
+    visit(*size, before=listen).wait_for_load_state("networkidle")
     assert errors == []

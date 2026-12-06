@@ -14,8 +14,8 @@ def test_check_allows_correct_writing(text):
     assert problems(text) == []
 
 
-def test_site_text_follows_the_writing_rules(visit):
-    page = visit()
+def test_site_text_follows_the_writing_rules(visit, size):
+    page = visit(*size)
     text = page.evaluate(
         """() => [document.title, document.body.textContent,
              ...[...document.querySelectorAll('[alt],[aria-label],[title],meta[content]')]
@@ -25,6 +25,8 @@ def test_site_text_follows_the_writing_rules(visit):
     assert problems(text) == []
 
 
-def test_site_has_no_phone_number_or_draft_mark(visit):
-    html = visit().content()
-    assert not re.search(r"tel:|\+\s?55|coming soon|To add:|Draft:", html)
+def test_site_has_no_phone_number_or_draft_mark(visit, size):
+    page = visit(*size)
+    assert not re.search(r"tel:|\+\s?55|coming soon|To add:|Draft:", page.content())
+    local_number = r"\(?\b\d{2}\)?[ .-]?9?\d{4}[ .-]?\d{4}\b"
+    assert not re.search(local_number, page.locator("body").inner_text())

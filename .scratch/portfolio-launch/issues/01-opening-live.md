@@ -18,13 +18,15 @@
 - [x] Everything works by keyboard with visible focus, and decoration is hidden from screen readers
 - [x] One command runs the browser tests at 1440, 768 and 390px, and they pass
 - [x] An automatic check finds dashes and Portuguese words in site text, allowing the proper names in the Spec
-- [ ] The published files and full git history contain only Public Claims and no phone number
+- [x] The published files and full git history contain only Public Claims and no phone number
 - [x] Opening the page sends nothing to another company, and text stays readable if fonts fail
 - [x] Only the site is served at the public address, not the Spec, tickets or tests
 - [x] Commits use GitHub's private email address
-- [ ] Larissa approves before the repository and site become public
-- [ ] The site opens at `larissaalbanolopes.github.io`
+- [x] Larissa approves before the repository and site become public
+- [x] The site opens at `larissaalbanolopes.github.io`
 
 ## Comments
 
-The opening is built and all browser tests pass locally. Navigation links, opening buttons and the resume link are left out until their sections and file exist. Button states arrive with the first buttons. Publishing waits for Larissa's approval, which also covers the Public Claims check of the files and history.
+The opening is built and all browser tests pass locally. Navigation links, opening buttons and the resume link are left out until their sections and file exist. Button states arrive with the first buttons. Larissa approved publishing on December 6, 2026, and the site is live.
+
+Open: the zodiac symbols scale with the sun, so they are smaller than the 18px in the Spec on narrow screens. Larissa decides whether the Spec or the page changes.

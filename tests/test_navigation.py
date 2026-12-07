@@ -2,7 +2,10 @@ import pytest
 from conftest import faded_elements, settle
 from playwright.sync_api import expect
 
-SECTIONS = {"Work": "work", "About": "about", "Skills": "skills", "Get in touch": "contact"}
+SECTIONS = {
+    "Case studies": "work", "How I work": "about", "Experience": "experience",
+    "Education": "education", "Skills": "skills", "Get in touch": "contact",
+}
 
 
 def assert_arrived(page, section):
@@ -14,14 +17,17 @@ def assert_arrived(page, section):
 
 
 @pytest.mark.parametrize("name", SECTIONS)
-def test_navigation_reaches_the_section(visit, name):
-    page = visit(768, 1024)
+def test_navigation_reaches_the_section(visit, size, name):
+    page = visit(*size)
+    if size[0] <= 860:
+        page.get_by_role("button", name="Menu").click()
     page.get_by_role("navigation").get_by_role("link", name=name).click()
     assert_arrived(page, SECTIONS[name])
-    expect(page.get_by_role("navigation").get_by_role("link", name=name)).to_have_attribute("aria-current", "true")
+    expect(page.locator(f"nav a[href='#{SECTIONS[name]}']")).to_have_attribute("aria-current", "true")
+    expect(page.get_by_role("navigation")).to_be_visible(visible=size[0] > 860)
 
 
-@pytest.mark.parametrize("name, section", [("About me", "about"), ("Get in touch", "contact")])
+@pytest.mark.parametrize("name, section", [("How I work", "about"), ("Get in touch", "contact")])
 def test_opening_buttons_reach_the_section(visit, size, name, section):
     page = visit(*size)
     page.get_by_role("main").get_by_role("link", name=name).click()
@@ -35,14 +41,19 @@ def test_current_section_follows_the_scroll(visit):
     expect(current).to_have_count(0)
     page.locator("#skills").evaluate("e => e.scrollIntoView({behavior: 'instant'})")
     expect(current).to_have_text("Skills")
-    expect(links.nth(2)).to_have_css("color", "rgb(108, 197, 247)")
+    expect(links.nth(4)).to_have_css("color", "rgb(108, 197, 247)")
     page.evaluate("scrollTo({top: 0, behavior: 'instant'})")
     expect(current).to_have_count(0)
 
 
-def test_phone_navigation_shows_work_and_about(visit):
-    page = visit(390, 844)
-    assert page.get_by_role("navigation").get_by_role("link").all_inner_texts() == ["Work", "About"]
+@pytest.mark.parametrize("width", [320, 390, 860])
+def test_menu_lists_every_section_on_narrow_screens(visit, width):
+    page = visit(width, 844)
+    expect(page.get_by_role("navigation")).to_be_hidden()
+    page.get_by_role("button", name="Menu").click()
+    assert page.get_by_role("navigation").get_by_role("link").all_inner_texts() == list(SECTIONS)
+    page.keyboard.press("Escape")
+    expect(page.get_by_role("navigation")).to_be_hidden()
 
 
 def test_headings_are_in_order(visit):
@@ -91,7 +102,7 @@ def test_text_contrast_is_at_least_4_5(visit, size):
 
 def test_blocks_fade_in_once_as_they_come_into_view(visit):
     page = visit()
-    block = page.get_by_role("region", name="What I bring").get_by_role("heading", name="Soft skills").locator("..")
+    block = page.get_by_role("region", name="Why work with me").get_by_role("heading", name="Soft skills").locator("..")
     expect(block).to_have_css("opacity", "0")
     block.evaluate("e => e.scrollIntoView({behavior: 'instant'})")
     expect(block).to_have_css("opacity", "1")

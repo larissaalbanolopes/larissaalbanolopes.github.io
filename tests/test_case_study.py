@@ -6,7 +6,7 @@ from playwright.sync_api import expect
 
 TITLE = "AI essay grading that keeps teachers in control"
 SUBTITLE = "How we brought AI to essay grading for Brazil's national college entrance exam (ENEM)."
-HOME_TITLE = "Larissa Albano Lopes | Senior Product Manager, AI Products"
+HOME_TITLE = "Larissa Albano Lopes | Senior Product Manager"
 
 
 def title(page):
@@ -28,7 +28,7 @@ def assert_home(page):
     expect(page).to_have_title(HOME_TITLE)
 
 
-@pytest.mark.parametrize("name", ["See my work", "Work"])
+@pytest.mark.parametrize("name", ["See my work", "Case studies"])
 def test_work_links_reach_the_case_studies(visit, name):
     page = visit()
     page.get_by_role("link", name=name, exact=True).click()
@@ -84,7 +84,7 @@ def test_case_study_numbers_are_public_claims(visit):
     page = visit()
     open_case(page)
     text = page.get_by_role("article").inner_text()
-    assert set(re.findall(r"\d+(?:[.,]\d+)*%", text)) == {"90%", "40%", "98%", "70%", "71%", "75%"}
+    assert set(re.findall(r"\d+(?:[.,]\d+)*%", text)) == {"90%", "40%", "98%", "70%", "71%", "75%", "80%"}
     # Only percentages and years: no volumes, school counts or user counts.
     assert set(re.findall(r"\d+(?:[.,]\d+)*(?![\d%.,]*%)", text)) <= {"2025", "2026"}
 
@@ -99,7 +99,7 @@ def test_back_to_main_page_returns_to_the_case_studies(visit, size):
     assert top_of(page, "#work") == pytest.approx(76, abs=1)
 
 
-@pytest.mark.parametrize("name, section", [("Work", "#work"), ("About", "#about"), ("Skills", "#skills")])
+@pytest.mark.parametrize("name, section", [("Case studies", "#work"), ("How I work", "#about"), ("Skills", "#skills")])
 def test_navigation_links_leave_the_case_study(visit, name, section):
     page = visit(1440, 700)
     open_case(page)
@@ -144,7 +144,7 @@ def test_direct_link_never_shows_the_home_first(visit, url):
     page.reload()
     # Even before the page script runs, the home is not on screen.
     expect(title(page)).to_have_text(TITLE)
-    expect(page.get_by_text("A bit about me")).to_be_hidden()
+    expect(page.get_by_role("heading", name="How I work")).to_be_hidden()
 
 
 @pytest.mark.parametrize("address", ["#case-9", "#case-0", "#nowhere"])
@@ -191,7 +191,7 @@ def test_case_study_does_not_scroll_sideways(visit, url):
 
 def test_home_stays_whole_without_javascript(visit):
     page = visit(java_script_enabled=False)
-    expect(page.get_by_text("A bit about me")).to_be_visible()
+    expect(page.get_by_role("heading", name="How I work")).to_be_visible()
     expect(page.get_by_text(SUBTITLE)).to_be_hidden()
 
 

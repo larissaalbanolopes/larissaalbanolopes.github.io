@@ -3,10 +3,10 @@ import re
 import pytest
 from playwright.sync_api import expect
 
-ROLE = "Senior Product Manager, AI Products"
+ROLE = "Senior Product Manager"
 SENTENCE = (
-    "I'm a Senior Product Manager who starts with people "
-    "and uses AI to solve their real problems."
+    "I'm a Senior Product Manager based in São Paulo, Brazil, with 9+ years in digital products."
+    " I started in UX Research and UX Design, and for nearly 5 years I've led products end-to-end, from discovery and roadmap to delivery and go-to-market."
 )
 
 
@@ -169,20 +169,24 @@ def test_opening_works_without_javascript(visit, size):
 def test_keyboard_reaches_every_link_in_order_with_a_visible_focus(visit, size):
     page = visit(*size)
     reached = []
-    for _ in range(page.get_by_role("link").count()):
+    stops = page.locator('a:visible, main summary:visible, header button:visible').count()
+    for _ in range(stops):
         page.keyboard.press("Tab")
         focus = page.evaluate(
             """() => { const s = getComputedStyle(document.activeElement);
-               return [document.activeElement.innerText.trim(), s.outlineStyle,
+               const jobs = [...document.querySelectorAll('.job summary')].indexOf(document.activeElement);
+               return [jobs < 0 ? document.activeElement.innerText.trim() : `job ${jobs + 1}`, s.outlineStyle,
                        s.outlineWidth, s.outlineColor, s.outlineOffset] }"""
         )
         reached.append(focus[0])
         assert focus[1:] == ["solid", "2px", "rgb(255, 203, 82)", "3px"]
-    wide = ["Skills", "Get in touch"] if size[0] > 720 else []
+    sections = ["Case studies", "How I work", "Experience", "Education", "Skills", "Get in touch"]
+    bar = sections if size[0] > 860 else ["Menu"]
+    jobs = [f"job {n}" for n in range(1, 9)]
     assert reached == [
-        "Larissa Albano Lopes", "Work", "About", *wide, "See my work", "About me", "Get in touch",
+        "Larissa Albano Lopes", *bar, "See my work", "How I work", "Get in touch",
             "LinkedIn", "Download resume", "Read the case study", "Read the case study",
-            "Email me", "Connect on LinkedIn",
+            *jobs, "Email me", "Connect on LinkedIn",
     ]
 
 

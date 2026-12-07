@@ -26,6 +26,12 @@ setSun();
 const sections = [...document.querySelectorAll('#home section[id]')];
 const sectionLinks = [...document.querySelectorAll('nav a')];
 
+// On narrow screens the navigation is a menu. Following a link closes it.
+const menu = document.querySelector('#sections');
+menu.addEventListener('click', (event) => {
+  if (event.target.closest('a') && menu.matches(':popover-open')) menu.hidePopover();
+});
+
 function markCurrentSection() {
   // Links stop sections 76px below the top (scroll-padding-top in styles.css), give or take a pixel or two.
   let current = sections.findLast((s) => s.getBoundingClientRect().top <= 78);

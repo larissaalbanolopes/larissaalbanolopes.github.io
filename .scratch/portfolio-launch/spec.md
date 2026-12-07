@@ -103,24 +103,26 @@ The sections appear in this order:
 
 | Section | Content |
 |---|---|
-| Navigation | Logo and name, Work, About, Skills, Get in touch |
+| Navigation | Logo and name, Case studies, How I work, Experience, Education, Skills, Get in touch |
 | Opening | Photo, "Hi, I'm Larissa.", role, positioning sentence, buttons |
-| Highlights | Three cards |
+| Highlights | Five cards |
 | Case studies | Two cards, each with summary, result and "Read the case study" |
-| About | Introduction, optional video, "What I believe" |
-| Experience | Timeline, newest first |
+| How I work | Six principles, optional video |
+| Experience | Timeline, newest first. Each description shows two lines and expands on click |
 | Education | Timeline, newest first |
-| Skills | Soft skills and technical skills |
-| Contact | Email as the main action, plus LinkedIn |
+| Skills | "Why work with me": soft skills, technical skills and languages |
+| Contact | "Let's talk" and an invitation. Email as the main action, plus LinkedIn |
 | Footer | Copyright with the launch year, "São Paulo, Brazil", privacy notice, cookie settings |
 
-- **Role:** "Senior Product Manager, AI Products"
-- **Positioning sentence:** "I'm a Senior Product Manager who starts with people and uses AI to solve their real problems."
-- **Opening buttons:** See my work, About me, Get in touch. Below them: LinkedIn and Download resume.
+- **Role:** "Senior Product Manager"
+- **Positioning sentence:** "I'm a Senior Product Manager based in São Paulo, Brazil, with 9+ years in digital products. I started in UX Research and UX Design, and for nearly 5 years I've led products end-to-end, from discovery and roadmap to delivery and go-to-market."
+- **Opening buttons:** See my work, How I work, Get in touch. Below them: LinkedIn and Download resume.
 - **Highlights:**
-  - "9+" years in digital products, from UX to product management
-  - "90%" of AI-suggested scores kept by teachers
-  - "90%" less time to launch a new brand homepage
+  - "100% to 0" development work to launch a new brand homepage
+  - "10" cross-functional teams brought together to launch a new product
+  - "9+" years of experience in product discovery
+  - "~5" years leading products end-to-end
+  - "80%" CSAT for an AI-powered solution, in the latest month
 
 ### Case Studies
 
@@ -141,7 +143,7 @@ Both use the screens' visual design with this structure: title and subtitle, fac
 
 ### Public Claims
 
-- For Arco, numbers appear only as percentages. Volumes, school counts and user counts stay out. Dates are allowed.
+- For Arco, numbers appear only as percentages. Volumes, school counts and user counts stay out. Dates are allowed. Larissa approved one exception: "10 cross-functional teams" in Highlights.
 - Refer to "two learning systems" rather than naming Arco's brands.
 - PagBank figures may stay as shown on the screens.
 - The same rules apply to the site, the Public Resume, images, tickets and commit messages.
@@ -150,14 +152,18 @@ Each claim needs a source checked by Larissa. These were confirmed on December 6
 
 | Claim | Where | Source checked |
 |---|---|---|
-| 9+ years in digital products | Highlights | Confirmed by Larissa |
-| 90% of AI-suggested scores kept by teachers | Highlights, Experience, Case Study 1 | Confirmed by Larissa |
-| 90% less time to launch a new brand homepage | Highlights, Experience | Confirmed by Larissa |
+| 9+ years in digital products and discovery | Opening, Highlights, Skills | Confirmed by Larissa |
+| ~5 years leading products end-to-end | Opening, Highlights | Confirmed by Larissa |
+| 10 cross-functional teams brought together to launch a new product | Highlights | Confirmed by Larissa |
+| 80% CSAT in the latest month | Highlights, Case Study 1 | Confirmed by Larissa |
+| 80% of partner schools adopted AI grading, nearly 50% of users used Quick Shortcuts in H1 2025, 63% adopted preferred accounts | Experience | Confirmed by Larissa |
+| 90% of AI-suggested scores kept by teachers | Experience, Case Study 1 | Confirmed by Larissa |
+| Development work to launch a new brand homepage went from 100% to 0 | Highlights, Experience | Confirmed by Larissa |
 | Adoption 40% above target | Case Study 1 | Confirmed by Larissa |
 | More than 98% of schools that graded essays used AI | Case Study 1 | Confirmed by Larissa |
 | 70% of schools in one learning system that used AI in the second practice exam came back for the third | Case Study 1 | Confirmed by Larissa |
 | 71% top satisfaction rating against a 75% target, from a small sample | Case Study 1 | Confirmed by Larissa |
-| PagBank: 25M+ active Pix keys and R$20B+ processed per month | Experience | Confirmed by Larissa |
+| PagBank: 25M+ active Pix keys, 12M+ unique users, R$20B+ processed per month and 59% of cash-in through phone keys | Experience | Larissa's LinkedIn |
 
 A claim without a source is removed, and the site launches without it. A removed highlight is replaced with "4+ years in product management".
 
@@ -271,8 +277,8 @@ Content is at most 1120px wide, with 24px side margins, or 16px up to 720px.
 |---|---|
 | 1060px | Sun shrinks from 300 to 220px |
 | 960px | About in one column, constellation hidden, sun centered at 200px |
-| 860px | Case Study cards stack, image first |
-| 720px | Navigation shows Work and About only. Highlights, skills and beliefs in one column. Facts in two columns. Photo 76px instead of 104px |
+| 860px | Navigation becomes a Menu button that lists every section. Case Study cards stack, image first |
+| 720px | Highlights, skills and beliefs in one column. Facts in two columns. Photo 76px instead of 104px |
 | 420px | Name in navigation at 14px |
 | 359px | Logo only |
 

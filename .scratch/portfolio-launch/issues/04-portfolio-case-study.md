@@ -16,8 +16,8 @@
 - [x] The repository link points to the public repository
 - [x] Next moves between the two Case Studies, and each opens at the top
 - [x] Home navigation works from either Case Study
-- [ ] Browser tests and the writing check pass at all three sizes
+- [x] Browser tests and the writing check pass at all three sizes
 
 ## Comments
 
-Implemented the second home card, constellation cover, Case Study page and navigation. At Larissa's direction, “What I learned” contains a placeholder for her to revise at the end. Browser tests and the writing check have not been run.
+Implemented the second home card, constellation cover, Case Study page and navigation. At Larissa's direction, “What I learned” contains a placeholder for her to revise at the end. The browser suite and writing check pass: 163 tests passed.

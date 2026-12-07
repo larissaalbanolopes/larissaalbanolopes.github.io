@@ -19,7 +19,7 @@ def top_of(page, selector):
 
 
 def open_case(page):
-    page.get_by_role("link", name="Read the case study").click()
+    page.get_by_role("link", name="Read the case study").first.click()
     expect(title(page)).to_have_text(TITLE)
 
 
@@ -119,7 +119,7 @@ def test_logo_goes_to_the_top_of_the_home(visit, size):
 
 def test_browser_back_and_forward_follow_history(visit, size):
     page = visit(*size)
-    link = page.get_by_role("link", name="Read the case study")
+    link = page.get_by_role("link", name="Read the case study").first
     link.scroll_into_view_if_needed()
     page.wait_for_timeout(800)
     place = page.evaluate("scrollY")
@@ -147,7 +147,7 @@ def test_direct_link_never_shows_the_home_first(visit, url):
     expect(page.get_by_text("A bit about me")).to_be_hidden()
 
 
-@pytest.mark.parametrize("address", ["#case-9", "#case-2", "#nowhere"])
+@pytest.mark.parametrize("address", ["#case-9", "#case-0", "#nowhere"])
 def test_unknown_address_shows_the_home(visit, url, address):
     page = visit()
     page.goto(url + address)
@@ -157,7 +157,7 @@ def test_unknown_address_shows_the_home(visit, url, address):
 
 def test_failed_cover_keeps_its_space(visit, size):
     def height(page):
-        page.get_by_role("link", name="Read the case study").click()
+        page.get_by_role("link", name="Read the case study").first.click()
         return page.get_by_role("article").locator("[data-cover]").bounding_box()["height"]
 
     expected = height(visit(*size))
@@ -166,11 +166,21 @@ def test_failed_cover_keeps_its_space(visit, size):
     expect(page.get_by_role("article").locator("[data-cover]")).to_have_css("background-color", "rgb(20, 57, 92)")
 
 
-def test_no_next_link_or_placeholder_yet(visit):
+def test_next_opens_the_other_case_study_at_the_top(visit):
     page = visit()
     open_case(page)
-    expect(page.get_by_role("link", name=re.compile("^Next"))).to_have_count(0)
-    assert "To add" not in page.content()
+    next_link = page.get_by_role("link", name=re.compile("^Next"))
+    expect(next_link).to_have_count(1)
+    next_link.click()
+    expect(title(page)).to_have_text("A portfolio built end-to-end with AI")
+    assert page.evaluate("scrollY") == 0
+
+
+def test_direct_case_two_address_opens_the_second_case(visit, url):
+    page = visit()
+    page.goto(url + "#case-2")
+    expect(title(page)).to_have_text("A portfolio built end-to-end with AI")
+    assert page.evaluate("scrollY") == 0
 
 
 def test_case_study_does_not_scroll_sideways(visit, url):

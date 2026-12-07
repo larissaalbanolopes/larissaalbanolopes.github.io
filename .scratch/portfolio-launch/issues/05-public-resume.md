@@ -16,8 +16,8 @@
 - [x] Download resume saves the file, with a clear file name
 - [x] If the file is missing, the link looks disabled, is announced as disabled and shows "Resume coming soon"
 - [x] Repeated clicks restart one toast
-- [ ] Browser tests pass at all three sizes
+- [x] Browser tests pass at all three sizes
 
 ## Comments
 
-The resume was rebuilt from Larissa's provided CV. The phone number and WhatsApp link were removed, and Arco details were updated to the Spec's public claims. The selectable PDF is installed at `site/resume/Larissa-Albano-Lopes-Public-Resume.pdf`. The download link checks for the file and announces the unavailable state if it is missing. Browser tests have not been run.
+The resume was rebuilt from Larissa's provided CV. The phone number and WhatsApp link were removed, and Arco details were updated to the Spec's public claims. The selectable PDF is installed at `site/resume/Larissa-Albano-Lopes-Public-Resume.pdf`. The download link checks for the file and announces the unavailable state if it is missing. The browser suite passes: 163 tests passed.

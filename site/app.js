@@ -55,10 +55,18 @@ const resumeStatus = document.querySelector('#resume-status');
 let toastTimer;
 
 fetch(resumeLink.href, { method: 'HEAD' }).then((response) => {
-  if (!response.ok) return;
-  resumeLink.removeAttribute('aria-disabled');
-  resumeStatus.hidden = true;
-}).catch(() => {});
+  if (response.ok) {
+    resumeLink.removeAttribute('aria-disabled');
+    resumeLink.removeAttribute('aria-describedby');
+    resumeStatus.hidden = true;
+    return;
+  }
+  resumeStatus.textContent = 'Resume coming soon';
+  resumeStatus.hidden = false;
+}).catch(() => {
+  resumeStatus.textContent = 'Resume coming soon';
+  resumeStatus.hidden = false;
+});
 
 resumeLink.addEventListener('click', (event) => {
   if (resumeLink.getAttribute('aria-disabled') !== 'true') return;

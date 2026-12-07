@@ -181,7 +181,8 @@ def test_keyboard_reaches_every_link_in_order_with_a_visible_focus(visit, size):
     wide = ["Skills", "Get in touch"] if size[0] > 720 else []
     assert reached == [
         "Larissa Albano Lopes", "Work", "About", *wide, "See my work", "About me", "Get in touch",
-        "LinkedIn", "Read the case study", "Email me", "Connect on LinkedIn",
+            "LinkedIn", "Download resume", "Read the case study", "Read the case study",
+            "Email me", "Connect on LinkedIn",
     ]
 
 

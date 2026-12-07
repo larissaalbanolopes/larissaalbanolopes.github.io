@@ -1,4 +1,5 @@
 import pytest
+from conftest import faded_elements
 from playwright.sync_api import expect
 
 SECTIONS = {"About": "about", "Skills": "skills", "Get in touch": "contact"}
@@ -22,7 +23,7 @@ def assert_arrived(page, section):
 
 @pytest.mark.parametrize("name", SECTIONS)
 def test_navigation_reaches_the_section(visit, name):
-    page = visit()
+    page = visit(768, 1024)
     page.get_by_role("navigation").get_by_role("link", name=name).click()
     assert_arrived(page, SECTIONS[name])
     expect(page.get_by_role("navigation").get_by_role("link", name=name)).to_have_attribute("aria-current", "true")
@@ -109,7 +110,13 @@ def test_blocks_fade_in_once_as_they_come_into_view(visit):
 
 def test_reduced_motion_shows_every_block_from_the_start(visit, size):
     page = visit(*size, reduced_motion="reduce")
-    faded = page.evaluate(
-        "[...document.querySelectorAll('main *')].filter(e => getComputedStyle(e).opacity === '0').length"
-    )
-    assert faded == 0
+    assert faded_elements(page) == 0
+
+
+@pytest.mark.parametrize("name", SECTIONS)
+def test_clicked_section_stays_marked_on_tall_screens(visit, name):
+    page = visit(1920, 1200)
+    link = page.get_by_role("navigation").get_by_role("link", name=name)
+    link.click()
+    settle(page)
+    expect(link).to_have_attribute("aria-current", "true")

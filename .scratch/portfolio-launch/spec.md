@@ -151,7 +151,7 @@ Each claim needs a source checked by Larissa. These were confirmed on December 6
 | Claim | Where | Source checked |
 |---|---|---|
 | 9+ years in digital products | Highlights | Confirmed by Larissa |
-| 90% of AI-suggested scores kept by teachers | Highlights, Case Study 1 | Confirmed by Larissa |
+| 90% of AI-suggested scores kept by teachers | Highlights, Experience, Case Study 1 | Confirmed by Larissa |
 | 90% less time to launch a new brand homepage | Highlights, Experience | Confirmed by Larissa |
 | Adoption 40% above target | Case Study 1 | Confirmed by Larissa |
 | More than 98% of schools that graded essays used AI | Case Study 1 | Confirmed by Larissa |

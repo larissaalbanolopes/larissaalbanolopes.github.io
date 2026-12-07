@@ -1,6 +1,7 @@
 import re
 
 import pytest
+from conftest import faded_elements
 from playwright.sync_api import expect
 
 EMAIL = "larii.albano@gmail.com"
@@ -60,8 +61,8 @@ def test_every_arco_number_is_a_public_claim(visit):
         assert re.findall(r"\d[\d.,]*[%KM+]*", story) in ([], ["90%"])
 
 
-def test_about_is_one_column_without_a_video(visit):
-    about = region(visit(), "A bit about me")
+def test_about_is_one_column_without_a_video(visit, size):
+    about = region(visit(*size), "A bit about me")
     expect(about.locator("iframe, video")).to_have_count(0)
     expect(about.get_by_role("button")).to_have_count(0)
     story = about.get_by_text("I started in UX design").bounding_box()
@@ -93,7 +94,4 @@ def test_home_is_complete_without_javascript(visit, size):
     for heading in page.get_by_role("heading").all():
         expect(heading).to_be_visible()
     assert page.get_by_role("heading", level=2).count() == 5
-    faded = page.evaluate(
-        "[...document.querySelectorAll('main *')].filter(e => getComputedStyle(e).opacity === '0').length"
-    )
-    assert faded == 0
+    assert faded_elements(page) == 0

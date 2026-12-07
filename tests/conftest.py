@@ -56,3 +56,10 @@ def visit(browser, url):
 @pytest.fixture(params=SIZES, ids=list(SIZES))
 def size(request):
     return SIZES[request.param]
+
+
+def faded_elements(page):
+    """How many elements of the page content a visitor cannot see because they are faded out."""
+    return page.evaluate(
+        "[...document.querySelectorAll('main *')].filter(e => getComputedStyle(e).opacity === '0').length"
+    )

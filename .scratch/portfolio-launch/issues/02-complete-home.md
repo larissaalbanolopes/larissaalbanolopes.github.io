@@ -25,4 +25,6 @@
 
 ## Comments
 
-Built and passing locally, not yet published. Where the screens and the Spec disagree, the page follows the Spec: Arco volumes and figures outside the Public Claims table were left out. The main contact button reads "Email me" and the address sits below it as plain text, so it can be selected without an email app. Larissa reviews the facts in Experience and approves publishing.
+Built and passing locally, not yet published. Where the screens and the Spec disagree, the page follows the Spec: Arco volumes and figures outside the Public Claims table were left out. The main contact button reads "Email me" and the address sits below it as plain text, so it can be selected without an email app. Before publishing, Larissa confirms the facts in About, Experience, Education and Skills, which have no source in the Public Claims table yet. Until then these commits stay local, so anything she rejects can be removed from history.
+
+On tall screens the last sections cannot rise to 76px below the top because the page ends first.

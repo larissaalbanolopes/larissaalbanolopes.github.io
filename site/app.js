@@ -26,9 +26,15 @@ const sections = [...document.querySelectorAll('main section[id]')];
 const sectionLinks = [...document.querySelectorAll('nav a')];
 
 function markCurrentSection() {
-  // The last section may never reach the top, so the end of the page counts as reaching it.
-  const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-  const current = atEnd ? sections.at(-1) : sections.findLast((s) => s.getBoundingClientRect().top <= 78);
+  // Links stop sections 76px below the top (scroll-padding-top in styles.css), give or take a pixel or two.
+  let current = sections.findLast((s) => s.getBoundingClientRect().top <= 78);
+  // The last sections may never get that high. At the end of the page, trust the link
+  // that was followed, and otherwise take the last section.
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+    const followed = sections.find((s) => `#${s.id}` === location.hash);
+    const onScreen = followed && followed.getBoundingClientRect().bottom > 76;
+    current = onScreen ? followed : sections.at(-1);
+  }
   for (const link of sectionLinks) {
     if (current && link.hash === `#${current.id}`) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
@@ -37,6 +43,7 @@ function markCurrentSection() {
 
 addEventListener('scroll', markCurrentSection, { passive: true });
 addEventListener('resize', markCurrentSection);
+addEventListener('hashchange', markCurrentSection);
 markCurrentSection();
 
 // Blocks fade in once. They are hidden only here, so the page is complete without JavaScript.

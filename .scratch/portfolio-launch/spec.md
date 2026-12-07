@@ -105,7 +105,7 @@ The sections appear in this order:
 |---|---|
 | Navigation | Logo and name, Work Cases, About me (goes to How I work), Get in touch |
 | Opening | Photo, "Hi, I'm Larissa.", role, positioning sentence, buttons |
-| Highlights | Five cards |
+| Highlights | Two career cards with sun-colored numbers, then three impact cards with blue numbers. No visible group titles |
 | Work Cases | Two cards, each with summary, result and "Read the case study" |
 | How I work | Six principles, optional video |
 | Experience | Timeline, newest first. Each description shows two lines and expands on click |
@@ -118,10 +118,10 @@ The sections appear in this order:
 - **Positioning sentence:** "I'm a Senior Product Manager based in São Paulo, Brazil, with 9+ years in digital products. I started in UX Research and UX Design, and for nearly 5 years I've led products end-to-end, from discovery and roadmap to delivery and go-to-market."
 - **Opening buttons:** See my work, How I work, Get in touch. Below them: LinkedIn and Download resume.
 - **Highlights:**
-  - "100% to 0" development work to launch a new brand homepage
-  - "10" cross-functional teams brought together to launch a new product
   - "9+" years of experience in product discovery
   - "~5" years leading products end-to-end
+  - "100% to 0" development work to launch a new brand homepage
+  - "10" cross-functional teams brought together to launch a new product
   - "80%" CSAT for an AI-powered solution, in the latest month
 
 ### Case Studies

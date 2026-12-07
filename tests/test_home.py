@@ -32,10 +32,10 @@ def test_sections_appear_in_the_order_of_the_spec(visit, size):
 def test_highlights_match_the_spec(visit, size):
     cards = region(visit(*size), "Highlights").get_by_role("listitem")
     assert [" ".join(text.split()) for text in cards.all_inner_texts()] == [
-        "100% to 0 development work to launch a new brand homepage",
-        "10 cross-functional teams brought together to launch a new product",
         "9+ years of experience in product discovery",
         "~5 years leading products end-to-end",
+        "100% to 0 development work to launch a new brand homepage",
+        "10 cross-functional teams brought together to launch a new product",
         "80% CSAT for an AI-powered solution, in the latest month",
     ]
 

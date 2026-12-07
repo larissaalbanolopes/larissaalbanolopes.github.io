@@ -74,6 +74,10 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4v12H4zM6 3a2.3 2.3 0 1 1 0 4.6A2.3 2.3 0 0 1 6 3zM10 9h3.8v1.7c.6-1 2-2 3.9-2 3 0 4.3 1.9 4.3 5.3v7h-4v-6.3c0-1.7-.5-2.8-2-2.8s-2.2 1.1-2.2 2.8V21h-3.8z"/></svg>
             LinkedIn
           </a>
+          <a class="resume-link" href="resume/Larissa-Albano-Lopes-Public-Resume.pdf" download="Larissa-Albano-Lopes-Public-Resume.pdf" aria-disabled="true" aria-describedby="resume-status" data-resume>
+            Download resume
+          </a>
+          <span class="resume-status" id="resume-status">Resume coming soon</span>
         </div>
       </div>
     </section>
@@ -110,6 +114,21 @@
             </ul>
             <p class="result"><strong>Result:</strong> teachers kept 90% of the AI-suggested scores.</p>
             <a class="button primary" href="#case-1">Read the case study</a>
+          </div>
+        </article>
+        <article class="study reveal">
+          <div class="cover"><img src="covers/constellation.svg" alt=""></div>
+          <div class="summary">
+            <p class="label">AI · Spec-Driven Development</p>
+            <h3>A portfolio built end-to-end with AI</h3>
+            <p>I created this portfolio from scratch, from discovery to delivery, using AI and Spec-Driven Development (SDD).</p>
+            <ul>
+              <li>Turned the portfolio brief into a public product spec</li>
+              <li>Built a responsive site with AI from the spec</li>
+              <li>Kept the site open so visitors can explore without sharing their name or email</li>
+            </ul>
+            <p class="result"><strong>So far:</strong> The portfolio and its public project documentation are in progress.</p>
+            <a class="button primary" href="#case-2">Read the case study</a>
           </div>
         </article>
       </div>
@@ -284,6 +303,48 @@
         </div>
         <div class="actions">
           <a class="button primary" href="#work">← Back to main page</a>
+          <a class="button" href="#case-2">Next: A portfolio built end-to-end with AI</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="case" id="case-2">
+      <div class="wrap">
+        <a class="button" href="#work">← Back to main page</a>
+        <p class="label">AI · Spec-Driven Development</p>
+        <h1 tabindex="-1">A portfolio built end-to-end with AI</h1>
+        <p class="subtitle">How I created my portfolio from scratch, from discovery to delivery, using AI and Spec-Driven Development (SDD).</p>
+        <div class="cover"><img src="covers/constellation.svg" alt=""></div>
+        <dl class="card facts">
+          <div><dt>Role</dt><dd>Product Manager. I coordinated every stage and used AI to carry out the work.</dd></div>
+          <div><dt>Team</dt><dd>Personal project: just me and AI</dd></div>
+          <div><dt>Dates</dt><dd>December 2026 to launch</dd></div>
+        </dl>
+        <section class="outcomes" aria-label="Outcomes">
+          <h2>Outcomes</h2>
+          <p class="story">The portfolio site and its public project documentation are in progress. The repository is open for visitors to review the spec, decisions and implementation.</p>
+        </section>
+        <div class="prose">
+          <h2>The problem</h2>
+          <p>Recruiters and product leaders need evidence of my product experience, communication and ability to build with AI. A private portfolio would put that evidence behind a request for personal information.</p>
+          <h2>Clients and users</h2>
+          <p>The portfolio is a personal project. Recruiters and product leaders are its readers; I am responsible for defining and delivering it.</p>
+          <h2>Constraints</h2>
+          <p>The site needs to work on desktop, tablet and phone, remain free to host, and make only claims that I have checked. The public repository must not contain confidential information.</p>
+          <h2>Process</h2>
+          <p>I wrote a product spec with the audience, user stories, content, design, navigation and acceptance criteria. I split the work into numbered issues and built the site in stages, using AI to implement the spec.</p>
+          <p>The site uses plain HTML, CSS and JavaScript and is designed to work without a build step. The spec and issue history are available in the public repository.</p>
+          <h2>Decisions and trade-offs</h2>
+          <p><strong>Open access over visitor details.</strong> I chose a public site instead of a name and email form. Visitors can evaluate my work right away, while I give up knowing who viewed it.</p>
+          <p><strong>Public evidence.</strong> I made the repository available so product leaders can inspect the spec and decisions behind the site. This makes the process verifiable, while requiring care to keep confidential information out.</p>
+          <h2>Results</h2>
+          <p>The site and case study are still being built. Evals and user testing have not been completed, so there are no results to report yet.</p>
+          <h2>What I learned</h2>
+          <p>[Larissa will add her reflection here after reviewing the process diary.]</p>
+        </div>
+        <p class="repository"><a href="https://github.com/larissaalbanolopes/larissaalbanolopes.github.io" target="_blank" rel="noopener">Explore the public repository</a></p>
+        <div class="actions">
+          <a class="button primary" href="#case-1">Next: AI essay grading that keeps teachers in control</a>
         </div>
       </div>
     </article>
@@ -295,5 +356,6 @@
       <p>São Paulo, Brazil</p>
     </div>
   </footer>
+  <div class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
 </body>
 </html>

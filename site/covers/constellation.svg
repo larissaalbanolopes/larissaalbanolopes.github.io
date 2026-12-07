@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="600" y1="0" x2="600" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17293D"/><stop offset="1" stop-color="#10151C"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#6CC5F7" stop-opacity=".22"/><stop offset="1" stop-color="#6CC5F7" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v720H0z"/>
+  <circle cx="600" cy="360" r="310" fill="url(#glow)"/>
+  <g stroke="#A3B1C2" stroke-opacity=".48" stroke-width="2">
+    <path d="m208 492 214-218 147 105 181-188 236 133"/>
+    <path d="m422 274 70-107 77 212 181-188 90-98 146 231"/>
+    <path d="m569 379-93 176 192-35 82-196"/>
+  </g>
+  <g fill="#EEF3F8">
+    <circle cx="208" cy="492" r="5"/><circle cx="422" cy="274" r="4"/><circle cx="492" cy="167" r="3"/>
+    <circle cx="569" cy="379" r="5"/><circle cx="750" cy="191" r="4"/><circle cx="840" cy="93" r="3"/>
+    <circle cx="986" cy="324" r="5"/><circle cx="668" cy="520" r="3"/><circle cx="476" cy="555" r="3"/>
+  </g>
+  <circle cx="569" cy="379" r="11" fill="#F2594B"/>
+  <g fill="#EEF3F8" fill-opacity=".72">
+    <circle cx="128" cy="180" r="2"/><circle cx="298" cy="135" r="2"/><circle cx="1054" cy="168" r="2"/>
+    <circle cx="1084" cy="528" r="2"/><circle cx="318" cy="620" r="2"/><circle cx="890" cy="610" r="2"/>
+  </g>
+</svg>

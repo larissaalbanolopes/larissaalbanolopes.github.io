@@ -48,6 +48,27 @@ addEventListener('resize', markCurrentSection);
 addEventListener('hashchange', markCurrentSection);
 markCurrentSection();
 
+// If the public resume is missing, announce that state and restart one polite toast on repeat clicks.
+const resumeLink = document.querySelector('[data-resume]');
+const toast = document.querySelector('.toast');
+const resumeStatus = document.querySelector('#resume-status');
+let toastTimer;
+
+fetch(resumeLink.href, { method: 'HEAD' }).then((response) => {
+  if (!response.ok) return;
+  resumeLink.removeAttribute('aria-disabled');
+  resumeStatus.hidden = true;
+}).catch(() => {});
+
+resumeLink.addEventListener('click', (event) => {
+  if (resumeLink.getAttribute('aria-disabled') !== 'true') return;
+  event.preventDefault();
+  toast.textContent = 'Resume coming soon';
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 2600);
+});
+
 // Blocks fade in once. They are hidden only here, so the page is complete without JavaScript.
 if (!reducedMotion.matches) {
   const entrance = new IntersectionObserver((entries) => {

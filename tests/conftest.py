@@ -63,3 +63,11 @@ def faded_elements(page):
     return page.evaluate(
         "[...document.querySelectorAll('main *')].filter(e => getComputedStyle(e).opacity === '0').length"
     )
+
+
+def settle(page):
+    """Wait until scrolling stops."""
+    page.evaluate(
+        """async () => { let y;
+           do { y = scrollY; await new Promise(done => setTimeout(done, 500)) } while (y !== scrollY) }"""
+    )

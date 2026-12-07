@@ -1,6 +1,7 @@
 import re
 
 import pytest
+from conftest import settle
 from playwright.sync_api import expect
 
 TITLE = "AI essay grading that keeps teachers in control"
@@ -13,10 +14,7 @@ def title(page):
 
 
 def top_of(page, selector):
-    page.evaluate(
-        """async () => { let y;
-           do { y = scrollY; await new Promise(done => setTimeout(done, 500)) } while (y !== scrollY) }"""
-    )
+    settle(page)
     return page.locator(selector).bounding_box()["y"]
 
 
@@ -110,8 +108,8 @@ def test_navigation_links_leave_the_case_study(visit, name, section):
     assert top_of(page, section) == pytest.approx(76, abs=1)
 
 
-def test_logo_goes_to_the_top_of_the_home(visit):
-    page = visit()
+def test_logo_goes_to_the_top_of_the_home(visit, size):
+    page = visit(*size)
     open_case(page)
     page.evaluate("scrollTo({top: 600, behavior: 'instant'})")
     page.get_by_role("link", name="Larissa Albano Lopes, home").click()
@@ -119,8 +117,8 @@ def test_logo_goes_to_the_top_of_the_home(visit):
     assert page.evaluate("scrollY") == 0
 
 
-def test_browser_back_and_forward_follow_history(visit):
-    page = visit()
+def test_browser_back_and_forward_follow_history(visit, size):
+    page = visit(*size)
     link = page.get_by_role("link", name="Read the case study")
     link.scroll_into_view_if_needed()
     page.wait_for_timeout(800)
@@ -133,8 +131,8 @@ def test_browser_back_and_forward_follow_history(visit):
     expect(title(page)).to_have_text(TITLE)
 
 
-def test_reload_keeps_the_case_study(visit):
-    page = visit()
+def test_reload_keeps_the_case_study(visit, size):
+    page = visit(*size)
     open_case(page)
     page.reload()
     expect(title(page)).to_have_text(TITLE)
@@ -185,3 +183,29 @@ def test_home_stays_whole_without_javascript(visit):
     page = visit(java_script_enabled=False)
     expect(page.get_by_text("A bit about me")).to_be_visible()
     expect(page.get_by_text(SUBTITLE)).to_be_hidden()
+
+
+def test_back_after_a_home_link_leaves_focus_alone(visit):
+    page = visit()
+    page.get_by_role("link", name="See my work").click()
+    top_of(page, "#work")
+    open_case(page)
+    page.go_back()
+    assert_home(page)
+    assert page.evaluate("document.activeElement.id") != "work"
+
+
+def test_arriving_at_a_section_draws_no_outline_around_it(visit):
+    page = visit()
+    open_case(page)
+    page.get_by_role("link", name="Back to main page").first.press("Enter")
+    assert_home(page)
+    expect(page.locator("#work")).to_have_css("outline-style", "none")
+
+
+def test_mistyped_path_leads_to_the_home(visit, url):
+    page = visit()
+    # GitHub Pages answers any unknown path with this file.
+    page.goto(url + "404.html")
+    page.wait_for_url(url)
+    assert_home(page)

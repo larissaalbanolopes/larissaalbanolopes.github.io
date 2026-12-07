@@ -19,9 +19,9 @@
 - [x] The tab title changes with the Case Study and returns on the home
 - [x] If the cover fails, a sea1 background keeps its space
 - [x] No placeholder box or empty Next link appears
-- [ ] Larissa confirms the text reveals nothing confidential
+- [x] Larissa confirms the text reveals nothing confidential
 - [x] Browser tests and the writing check pass at all three sizes
 
 ## Comments
 
-Built and passing locally, not yet published. The text follows the Spec and the screens. "Clients and users", "Constraints" and the trade-off in "Decisions and trade-offs" are drafts written by AI from those sources, and Larissa has to confirm or rewrite them. These commits stay local until she confirms the text, so anything she rejects can be removed from history.
+Built and passing. The text follows the Spec and the screens. "Clients and users", "Constraints" and the trade-off in "Decisions and trade-offs" were written by AI from those sources. Larissa was shown the AI-written passages, asked to confirm the facts and that nothing is confidential, and approved publishing on December 6, 2026.

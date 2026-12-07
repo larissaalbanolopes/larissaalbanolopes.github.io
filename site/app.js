@@ -1,4 +1,5 @@
-// The page is complete without this file. It only adds the sunset and the photo fallback.
+// The home is complete without this file. It adds the sunset, the photo fallback,
+// the navigation marks, the entrance motion and the Case Studies.
 const photo = document.querySelector('.portrait img');
 const silhouette = document.querySelector('.portrait svg');
 
@@ -67,19 +68,20 @@ if (!reducedMotion.matches) {
 // Home and Case Studies share one page. route.js decides which one an address shows.
 const root = document.documentElement;
 const homeTitle = document.title;
-const SEEN = { seen: true };
+// Marks history entries this page already knows, to tell them from typed addresses.
+const KNOWN = { known: true };
+const titleOf = (view) => document.querySelector(`#${view} h1`);
 
 function show(view) {
   root.dataset.view = view;
-  const heading = document.querySelector(`#${view} h1`);
-  document.title = view === 'home' ? homeTitle : `${heading.textContent} | Larissa Albano Lopes`;
+  document.title = view === 'home' ? homeTitle : `${titleOf(view).textContent} | Larissa Albano Lopes`;
   markCurrentSection();
 }
 
 // Where a visitor lands after following a link that changes the view.
 function arrive(hash) {
   const view = viewFor(hash);
-  const target = view === 'home' ? document.getElementById(hash.slice(1)) : document.querySelector(`#${view} h1`);
+  const target = view === 'home' ? document.getElementById(hash.slice(1)) : titleOf(view);
   if (view === 'home' && target && target !== document.body) {
     target.setAttribute('tabindex', '-1');
     target.scrollIntoView({ behavior: 'instant' });
@@ -95,7 +97,7 @@ document.addEventListener('click', (event) => {
   // Moving around the home is left to the browser.
   if (root.dataset.view === 'home' && viewFor(link.hash) === 'home') return;
   event.preventDefault();
-  if (location.hash !== link.hash) history.pushState(SEEN, '', link.hash);
+  if (location.hash !== link.hash) history.pushState(KNOWN, '', link.hash);
   show(viewFor(link.hash));
   arrive(link.hash);
 });
@@ -103,13 +105,15 @@ document.addEventListener('click', (event) => {
 // Back and forward: the browser restores the scroll position by itself.
 addEventListener('popstate', (event) => {
   const view = viewFor(location.hash);
+  const typed = !event.state;
+  if (typed) history.replaceState(KNOWN, ''); // also covers links the browser followed itself
   if (view === root.dataset.view) return;
   show(view);
-  if (!event.state) arrive(location.hash); // an address typed by the visitor
+  if (typed) arrive(location.hash);
 });
 
-history.replaceState(SEEN, '');
+history.replaceState(KNOWN, '');
 if (root.dataset.view !== 'home') {
   show(root.dataset.view);
-  document.querySelector(`#${root.dataset.view} h1`).focus({ preventScroll: true });
+  titleOf(root.dataset.view).focus({ preventScroll: true });
 }

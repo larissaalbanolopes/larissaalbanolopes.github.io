@@ -1,16 +1,8 @@
 import pytest
-from conftest import faded_elements
+from conftest import faded_elements, settle
 from playwright.sync_api import expect
 
 SECTIONS = {"Work": "work", "About": "about", "Skills": "skills", "Get in touch": "contact"}
-
-
-def settle(page):
-    """Wait until scrolling stops."""
-    page.evaluate(
-        """async () => { let y;
-           do { y = scrollY; await new Promise(done => setTimeout(done, 500)) } while (y !== scrollY) }"""
-    )
 
 
 def assert_arrived(page, section):

@@ -20,4 +20,4 @@
 
 ## Comments
 
-The selectable PDF is now installed at `site/resume/Larissa-Albano-Lopes-Public-Resume.pdf`. The download link checks for the file and announces the unavailable state if it is missing. The publish request authorizes the PDF for publication. The review copy and editable source remain in this folder. Browser tests have not been run.
+The resume was rebuilt from Larissa's provided CV. The phone number and WhatsApp link were removed, and Arco details were updated to the Spec's public claims. The selectable PDF is installed at `site/resume/Larissa-Albano-Lopes-Public-Resume.pdf`. The download link checks for the file and announces the unavailable state if it is missing. Browser tests have not been run.

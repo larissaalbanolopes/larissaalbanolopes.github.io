@@ -103,10 +103,10 @@ The sections appear in this order:
 
 | Section | Content |
 |---|---|
-| Navigation | Logo and name, Case studies, How I work, Experience, Education, Skills, Get in touch |
+| Navigation | Logo and name, Work Cases, About me (goes to How I work), Get in touch |
 | Opening | Photo, "Hi, I'm Larissa.", role, positioning sentence, buttons |
 | Highlights | Five cards |
-| Case studies | Two cards, each with summary, result and "Read the case study" |
+| Work Cases | Two cards, each with summary, result and "Read the case study" |
 | How I work | Six principles, optional video |
 | Experience | Timeline, newest first. Each description shows two lines and expands on click |
 | Education | Timeline, newest first |
@@ -172,7 +172,7 @@ A claim without a source is removed, and the site launches without it. A removed
 | Action | Result |
 |---|---|
 | Read the case study | The Case Study opens in the same tab, at the top, with focus on its title |
-| Back to main page | Home, at Case studies, 76px below the top |
+| Back to main page | Home, at Work Cases, 76px below the top |
 | Next | The other Case Study, at the top |
 | A navigation link | Home, at that section |
 | Logo | Home, at the top |
@@ -277,7 +277,7 @@ Content is at most 1120px wide, with 24px side margins, or 16px up to 720px.
 |---|---|
 | 1060px | Sun shrinks from 300 to 220px |
 | 960px | About in one column, constellation hidden, sun centered at 200px |
-| 860px | Navigation becomes a Menu button that lists every section. Case Study cards stack, image first |
+| 860px | Navigation becomes a Menu button that lists the same links. Case Study cards stack, image first |
 | 720px | Highlights, skills and beliefs in one column. Facts in two columns. Photo 76px instead of 104px |
 | 420px | Name in navigation at 14px |
 | 359px | Logo only |

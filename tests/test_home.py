@@ -15,7 +15,7 @@ def region(page, name):
 def test_sections_appear_in_the_order_of_the_spec(visit, size):
     page = visit(*size)
     assert page.get_by_role("heading", level=2).all_inner_texts() == [
-        "Case studies",
+        "Work Cases",
         "How I work",
         "Where I've worked",
         "Where I've studied",
@@ -24,7 +24,7 @@ def test_sections_appear_in_the_order_of_the_spec(visit, size):
     ]
     highlights = region(page, "Highlights").bounding_box()
     about = region(page, "How I work").bounding_box()
-    cases = region(page, "Case studies").bounding_box()
+    cases = region(page, "Work Cases").bounding_box()
     assert highlights["y"] + highlights["height"] <= cases["y"]
     assert cases["y"] + cases["height"] <= about["y"]
 

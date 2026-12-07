@@ -3,8 +3,7 @@ from conftest import faded_elements, settle
 from playwright.sync_api import expect
 
 SECTIONS = {
-    "Case studies": "work", "How I work": "about", "Experience": "experience",
-    "Education": "education", "Skills": "skills", "Get in touch": "contact",
+    "Work Cases": "work", "About me": "about", "Get in touch": "contact",
 }
 
 
@@ -39,15 +38,15 @@ def test_current_section_follows_the_scroll(visit):
     links = page.get_by_role("navigation").get_by_role("link")
     current = page.locator("nav [aria-current]")
     expect(current).to_have_count(0)
-    page.locator("#skills").evaluate("e => e.scrollIntoView({behavior: 'instant'})")
-    expect(current).to_have_text("Skills")
-    expect(links.nth(4)).to_have_css("color", "rgb(108, 197, 247)")
+    page.locator("#about").evaluate("e => e.scrollIntoView({behavior: 'instant'})")
+    expect(current).to_have_text("About me")
+    expect(links.nth(1)).to_have_css("color", "rgb(108, 197, 247)")
     page.evaluate("scrollTo({top: 0, behavior: 'instant'})")
     expect(current).to_have_count(0)
 
 
 @pytest.mark.parametrize("width", [320, 390, 860])
-def test_menu_lists_every_section_on_narrow_screens(visit, width):
+def test_menu_lists_the_links_on_narrow_screens(visit, width):
     page = visit(width, 844)
     expect(page.get_by_role("navigation")).to_be_hidden()
     page.get_by_role("button", name="Menu").click()

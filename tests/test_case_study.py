@@ -28,7 +28,7 @@ def assert_home(page):
     expect(page).to_have_title(HOME_TITLE)
 
 
-@pytest.mark.parametrize("name", ["See my work", "Case studies"])
+@pytest.mark.parametrize("name", ["See my work", "Work Cases"])
 def test_work_links_reach_the_case_studies(visit, name):
     page = visit()
     page.get_by_role("link", name=name, exact=True).click()
@@ -99,7 +99,7 @@ def test_back_to_main_page_returns_to_the_case_studies(visit, size):
     assert top_of(page, "#work") == pytest.approx(76, abs=1)
 
 
-@pytest.mark.parametrize("name, section", [("Case studies", "#work"), ("How I work", "#about"), ("Skills", "#skills")])
+@pytest.mark.parametrize("name, section", [("Work Cases", "#work"), ("About me", "#about")])
 def test_navigation_links_leave_the_case_study(visit, name, section):
     page = visit(1440, 700)
     open_case(page)

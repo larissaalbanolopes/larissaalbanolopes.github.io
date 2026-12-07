@@ -180,7 +180,7 @@ def test_keyboard_reaches_every_link_in_order_with_a_visible_focus(visit, size):
         )
         reached.append(focus[0])
         assert focus[1:] == ["solid", "2px", "rgb(255, 203, 82)", "3px"]
-    sections = ["Case studies", "How I work", "Experience", "Education", "Skills", "Get in touch"]
+    sections = ["Work Cases", "About me", "Get in touch"]
     bar = sections if size[0] > 860 else ["Menu"]
     jobs = [f"job {n}" for n in range(1, 9)]
     assert reached == [

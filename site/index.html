@@ -7,6 +7,7 @@
   <meta name="description" content="I'm a Senior Product Manager who starts with people and uses AI to solve their real problems.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <script src="route.js"></script>
   <script src="app.js" defer></script>
 </head>
 <body id="top">
@@ -17,6 +18,7 @@
         <span>Larissa Albano Lopes</span>
       </a>
       <nav aria-label="Main">
+        <a href="#work">Work</a>
         <a href="#about">About</a>
         <a class="wide" href="#skills">Skills</a>
         <a class="wide" href="#contact">Get in touch</a>
@@ -25,6 +27,7 @@
   </header>
 
   <main>
+    <div id="home">
     <section class="sky">
       <div class="stars" aria-hidden="true"><i style="left:6%;top:18%;animation-delay:-0.0s"></i><i style="left:14%;top:52%;animation-delay:-0.4s"></i><i style="left:23%;top:9%;animation-delay:-0.8s"></i><i style="left:31%;top:40%;animation-delay:-1.2s"></i><i style="left:37%;top:4%;animation-delay:-1.6s"></i><i style="left:41%;top:63%;animation-delay:-2.0s"></i><i style="left:48%;top:22%;animation-delay:-2.4s"></i><i style="left:55%;top:47%;animation-delay:-2.8s"></i><i style="left:62%;top:8%;animation-delay:-0.2s"></i><i style="left:66%;top:31%;animation-delay:-0.6s"></i><i style="left:71%;top:58%;animation-delay:-1.0s"></i><i style="left:77%;top:14%;animation-delay:-1.4s"></i><i style="left:83%;top:44%;animation-delay:-1.8s"></i><i style="left:88%;top:6%;animation-delay:-2.2s"></i><i style="left:93%;top:27%;animation-delay:-2.6s"></i><i style="left:97%;top:55%;animation-delay:-0.0s"></i></div>
       <svg class="constellation" viewBox="0 0 330 150" aria-hidden="true">
@@ -62,6 +65,7 @@
         <p class="role">Senior Product Manager, AI Products</p>
         <p class="sentence">I'm a Senior Product Manager who starts with people and uses AI to solve their real problems.</p>
         <div class="actions">
+          <a class="button primary" href="#work">See my work</a>
           <a class="button" href="#about">About me</a>
           <a class="button" href="#contact">Get in touch</a>
         </div>
@@ -85,6 +89,29 @@
           <li class="card reveal"><strong>90%</strong> <span>of AI-suggested scores kept by teachers</span></li>
           <li class="card reveal"><strong>90%</strong> <span>less time to launch a new brand homepage</span></li>
         </ul>
+      </div>
+    </section>
+
+    <section class="block" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <p class="label"><span class="symbol" aria-hidden="true">☉︎</span>Selected work</p>
+        <h2 id="work-title">Case studies</h2>
+        <p class="story">Each one shows the problem, the decisions I made, and what changed.</p>
+        <article class="study reveal">
+          <div class="cover" data-cover><img src="covers/sea.svg" alt=""></div>
+          <div class="summary">
+            <p class="label">AI · EdTech</p>
+            <h3>AI essay grading that keeps teachers in control</h3>
+            <p>Grading essays for ENEM, Brazil's national college entrance exam, takes teachers a lot of time. I led an AI product that supports grading, scoring and feedback for practice exams.</p>
+            <ul>
+              <li>Set the AI evaluation criteria with the AI team</li>
+              <li>Built human oversight into the grading flow</li>
+              <li>Led go-to-market and front-line training with Marketing</li>
+            </ul>
+            <p class="result"><strong>Result:</strong> teachers kept 90% of the AI-suggested scores.</p>
+            <a class="button primary" href="#case-1">Read the case study</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -210,6 +237,56 @@
         <p class="address">larii.albano@gmail.com</p>
       </div>
     </section>
+    </div>
+
+    <article class="case" id="case-1">
+      <div class="wrap">
+        <a class="button" href="#work">← Back to main page</a>
+        <p class="label">AI · EdTech</p>
+        <h1 tabindex="-1">AI essay grading that keeps teachers in control</h1>
+        <p class="subtitle">How we brought AI to essay grading for Brazil's national college entrance exam (ENEM).</p>
+        <div class="cover" data-cover><img src="covers/sea.svg" alt=""></div>
+        <dl class="card facts">
+          <div><dt>Role</dt><dd>Product Manager, from discovery through post-launch</dd></div>
+          <div><dt>Team</dt><dd>Design, Engineering, AI and Data, with Assessments, Pedagogy and Marketing</dd></div>
+          <div><dt>Dates</dt><dd>Second half of 2025 to 2026. Launched in March 2026.</dd></div>
+        </dl>
+        <section class="outcomes" aria-label="Outcomes">
+          <h2>Outcomes</h2>
+          <ul class="numbers">
+            <li class="card"><strong>90%</strong> <span>of AI-suggested scores kept by teachers</span></li>
+            <li class="card"><strong>40%</strong> <span>above the adoption target</span></li>
+            <li class="card"><strong>98%+</strong> <span>of schools that graded essays used AI</span></li>
+          </ul>
+        </section>
+        <div class="prose">
+          <h2>The problem</h2>
+          <p>ENEM practice essays need careful scoring and useful feedback. That work falls on teachers and takes them a lot of time. The challenge was to support it at scale without losing quality or trust.</p>
+          <h2>Clients and users</h2>
+          <p>Schools are the clients. Teachers are the main users: they grade the essays and decide the scores. Students receive the scores and personalized feedback.</p>
+          <h2>Constraints</h2>
+          <p>Teachers had to trust the suggestions, and quality could not drop as more essays came through.</p>
+          <h2>Process</h2>
+          <p>I led the product from discovery through post-launch. I interviewed schools and teachers and ran usability tests to check our hypotheses before development, so we would not invest in features nobody had validated.</p>
+          <p>With the AI team, I defined what good looks like: grading consistency, error patterns and agreement with specialists. We rolled out through pilots and front-line training, and I led go-to-market with Marketing.</p>
+          <h2>Decisions and trade-offs</h2>
+          <p><strong>Suggestions, not automatic grades.</strong> The AI proposes a score and feedback, and the teacher decides. Full automation could save more time, but human oversight protects quality and keeps teachers in control.</p>
+          <h2>Results</h2>
+          <ul>
+            <li>Teachers kept 90% of the AI-suggested scores.</li>
+            <li>Adoption came in 40% above target.</li>
+            <li>More than 98% of schools that graded essays used AI.</li>
+            <li>In one learning system, 70% of the schools that used AI in the second practice exam came back for the third.</li>
+            <li>Satisfaction missed its target: 71% gave the top rating against a goal of 75%, from a small sample.</li>
+          </ul>
+          <h2>What I learned</h2>
+          <p>Launching is more than discovery and delivery. Investing heavily in front-line training paid off: it prepared the team to help users from day one and gave us feedback before launch.</p>
+        </div>
+        <div class="actions">
+          <a class="button primary" href="#work">← Back to main page</a>
+        </div>
+      </div>
+    </article>
   </main>
 
   <footer>

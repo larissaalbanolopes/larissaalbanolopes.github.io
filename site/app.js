@@ -22,7 +22,7 @@ reducedMotion.addEventListener('change', setSun);
 setSun();
 
 // Mark the section being read. Sections without a link leave the navigation unmarked.
-const sections = [...document.querySelectorAll('main section[id]')];
+const sections = [...document.querySelectorAll('#home section[id]')];
 const sectionLinks = [...document.querySelectorAll('nav a')];
 
 function markCurrentSection() {
@@ -35,6 +35,7 @@ function markCurrentSection() {
     const onScreen = followed && followed.getBoundingClientRect().bottom > 76;
     current = onScreen ? followed : sections.at(-1);
   }
+  if (document.documentElement.dataset.view !== 'home') current = undefined;
   for (const link of sectionLinks) {
     if (current && link.hash === `#${current.id}`) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
@@ -61,4 +62,54 @@ if (!reducedMotion.matches) {
     block.classList.add('waiting');
     entrance.observe(block);
   }
+}
+
+// Home and Case Studies share one page. route.js decides which one an address shows.
+const root = document.documentElement;
+const homeTitle = document.title;
+const SEEN = { seen: true };
+
+function show(view) {
+  root.dataset.view = view;
+  const heading = document.querySelector(`#${view} h1`);
+  document.title = view === 'home' ? homeTitle : `${heading.textContent} | Larissa Albano Lopes`;
+  markCurrentSection();
+}
+
+// Where a visitor lands after following a link that changes the view.
+function arrive(hash) {
+  const view = viewFor(hash);
+  const target = view === 'home' ? document.getElementById(hash.slice(1)) : document.querySelector(`#${view} h1`);
+  if (view === 'home' && target && target !== document.body) {
+    target.setAttribute('tabindex', '-1');
+    target.scrollIntoView({ behavior: 'instant' });
+  } else {
+    scrollTo({ top: 0, behavior: 'instant' });
+  }
+  target?.focus({ preventScroll: true });
+}
+
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  // Moving around the home is left to the browser.
+  if (root.dataset.view === 'home' && viewFor(link.hash) === 'home') return;
+  event.preventDefault();
+  if (location.hash !== link.hash) history.pushState(SEEN, '', link.hash);
+  show(viewFor(link.hash));
+  arrive(link.hash);
+});
+
+// Back and forward: the browser restores the scroll position by itself.
+addEventListener('popstate', (event) => {
+  const view = viewFor(location.hash);
+  if (view === root.dataset.view) return;
+  show(view);
+  if (!event.state) arrive(location.hash); // an address typed by the visitor
+});
+
+history.replaceState(SEEN, '');
+if (root.dataset.view !== 'home') {
+  show(root.dataset.view);
+  document.querySelector(`#${root.dataset.view} h1`).focus({ preventScroll: true });
 }

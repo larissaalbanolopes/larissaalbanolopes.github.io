@@ -2,7 +2,7 @@ import pytest
 from conftest import faded_elements
 from playwright.sync_api import expect
 
-SECTIONS = {"About": "about", "Skills": "skills", "Get in touch": "contact"}
+SECTIONS = {"Work": "work", "About": "about", "Skills": "skills", "Get in touch": "contact"}
 
 
 def settle(page):
@@ -43,19 +43,19 @@ def test_current_section_follows_the_scroll(visit):
     expect(current).to_have_count(0)
     page.locator("#skills").evaluate("e => e.scrollIntoView({behavior: 'instant'})")
     expect(current).to_have_text("Skills")
-    expect(links.nth(1)).to_have_css("color", "rgb(108, 197, 247)")
+    expect(links.nth(2)).to_have_css("color", "rgb(108, 197, 247)")
     page.evaluate("scrollTo({top: 0, behavior: 'instant'})")
     expect(current).to_have_count(0)
 
 
-def test_phone_navigation_shows_only_about(visit):
+def test_phone_navigation_shows_work_and_about(visit):
     page = visit(390, 844)
-    assert page.get_by_role("navigation").get_by_role("link").all_inner_texts() == ["About"]
+    assert page.get_by_role("navigation").get_by_role("link").all_inner_texts() == ["Work", "About"]
 
 
 def test_headings_are_in_order(visit):
     levels = visit().evaluate(
-        "[...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(h => +h.tagName[1])"
+        "[...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].filter(h => h.offsetParent).map(h => +h.tagName[1])"
     )
     assert levels[0] == 1 and levels.count(1) == 1
     assert all(b - a <= 1 for a, b in zip(levels, levels[1:]))

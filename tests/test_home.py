@@ -15,6 +15,7 @@ def region(page, name):
 def test_sections_appear_in_the_order_of_the_spec(visit, size):
     page = visit(*size)
     assert page.get_by_role("heading", level=2).all_inner_texts() == [
+        "Case studies",
         "A bit about me",
         "Where I've worked",
         "Where I've studied",
@@ -23,7 +24,9 @@ def test_sections_appear_in_the_order_of_the_spec(visit, size):
     ]
     highlights = region(page, "Highlights").bounding_box()
     about = region(page, "A bit about me").bounding_box()
-    assert highlights["y"] + highlights["height"] <= about["y"]
+    cases = region(page, "Case studies").bounding_box()
+    assert highlights["y"] + highlights["height"] <= cases["y"]
+    assert cases["y"] + cases["height"] <= about["y"]
 
 
 def test_highlights_match_the_spec(visit, size):
@@ -93,5 +96,5 @@ def test_home_is_complete_without_javascript(visit, size):
     page = visit(*size, java_script_enabled=False)
     for heading in page.get_by_role("heading").all():
         expect(heading).to_be_visible()
-    assert page.get_by_role("heading", level=2).count() == 5
+    assert page.get_by_role("heading", level=2).count() == 6
     assert faded_elements(page) == 0

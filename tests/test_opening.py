@@ -25,7 +25,7 @@ def test_visitor_sees_who_larissa_is(visit, size):
     page = visit(*size)
     expect(page).to_have_title(re.compile("Larissa Albano Lopes"))
     expect(page.get_by_role("heading", level=1)).to_have_text("Hi, I'm Larissa.")
-    expect(page.get_by_text(ROLE, exact=True)).to_be_in_viewport()
+    expect(page.get_by_text(ROLE, exact=True).first).to_be_in_viewport()
     expect(page.get_by_text(SENTENCE, exact=True)).to_be_in_viewport()
     photo = page.get_by_role("img", name="Larissa Albano Lopes")
     expect(photo).to_be_in_viewport()
@@ -34,7 +34,7 @@ def test_visitor_sees_who_larissa_is(visit, size):
 
 def test_linkedin_opens_in_a_new_tab(visit, size):
     page = visit(*size)
-    link = page.get_by_role("link", name="LinkedIn")
+    link = page.get_by_role("link", name="LinkedIn", exact=True)
     page.context.route("**linkedin.com/**", lambda r: r.fulfill(body="LinkedIn"))
     with page.context.expect_page() as opened:
         link.click()
@@ -67,7 +67,7 @@ def test_nothing_scrolls_sideways(visit, width):
 def test_nothing_is_cut_off_at_200_percent_zoom(visit):
     # 200% zoom on a 1440 by 900 screen leaves 720 by 450 CSS pixels.
     page = visit(720, 450)
-    link = page.get_by_role("link", name="LinkedIn")
+    link = page.get_by_role("link", name="LinkedIn", exact=True)
     link.scroll_into_view_if_needed()
     expect(link).to_be_in_viewport(ratio=1)
 
@@ -112,7 +112,7 @@ def test_missing_photo_becomes_a_silhouette_without_moving_anything(visit, size)
 def test_missing_fonts_still_show_the_text_in_the_same_place(visit, size):
     def top_of_link(page):
         page.wait_for_load_state("networkidle")
-        return page.get_by_role("link", name="LinkedIn").bounding_box()["y"]
+        return page.get_by_role("link", name="LinkedIn", exact=True).bounding_box()["y"]
 
     expected = top_of_link(visit(*size))
     page = visit(*size, before=lambda p: p.route("**/*.woff2", lambda r: r.abort()))
@@ -163,7 +163,7 @@ def test_opening_works_without_javascript(visit, size):
     page = visit(*size, java_script_enabled=False)
     expect(page.get_by_text(SENTENCE, exact=True)).to_be_visible()
     expect(page.get_by_role("img", name="Larissa Albano Lopes")).to_be_visible()
-    expect(page.get_by_role("link", name="LinkedIn")).to_be_visible()
+    expect(page.get_by_role("link", name="LinkedIn", exact=True)).to_be_visible()
 
 
 def test_keyboard_reaches_every_link_in_order_with_a_visible_focus(visit, size):
@@ -178,12 +178,16 @@ def test_keyboard_reaches_every_link_in_order_with_a_visible_focus(visit, size):
         )
         reached.append(focus[0])
         assert focus[1:] == ["solid", "2px", "rgb(255, 203, 82)", "3px"]
-    assert reached == ["Larissa Albano Lopes", "LinkedIn"]
+    wide = ["Skills", "Get in touch"] if size[0] > 720 else []
+    assert reached == [
+        "Larissa Albano Lopes", "About", *wide, "About me", "Get in touch", "LinkedIn",
+        "Email me", "Connect on LinkedIn",
+    ]
 
 
 def test_links_are_easy_to_touch(visit):
     page = visit(390, 844)
-    assert page.get_by_role("link", name="LinkedIn").bounding_box()["height"] >= 44
+    assert page.get_by_role("link", name="LinkedIn", exact=True).bounding_box()["height"] >= 44
 
 
 def test_screen_readers_skip_the_decoration(visit, size):
